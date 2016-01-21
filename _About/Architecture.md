@@ -18,12 +18,3 @@ _Logical view of an input stream, a source connector, the tasks it creates, and 
 ![](http://docs.confluent.io/2.0.0/_images/worker-model-basics.png)
 
 _A three-node Kafka Connect distributed mode cluster. Connectors (monitoring the source or sink system for changes that require reconfiguring tasks) and tasks (copying a subset of a connector’s data) are automatically balanced across the active workers. The division of work between tasks is shown by the partitions that each task is assigned._
-
-## Database Change Protocol
-Database Change Protocol (DCP) is the protocol used to stream data changes to buckets.
-
-The DCP is a streaming protocol that significantly reduces latency for view updates. With DCP, changes made to documents in memory are immediately streamed to be indexed without being written to disk. This provides faster view consistency which provides fresher data. DCP reduces latency for cross data center replication. Data is replicated memory-to-memory from the source cluster to the destination cluster before being written to disk on the source cluster.
-
-There are 3 pieces that make up the majority of magic of DCP: vbucket UUID, sequence numbers and failover log. Lets take a look at what they are:
-
-A vbucket UUID and a mutation sequence number uniquely identify each mutation in Couchbase Server. Lets explain these concepts; vbuckets represent shards within Couchbase Server. **Each vbucket has a unique UUID** assigned to it. **Each mutation gets assigned a sequence number**. The sequence number is a monotonically increasing number and is scoped to each vbucket. The magic of consistency and granular resume-ability is achieved through the failover log. **Each vbucket also maintains a failover log**. The failover log records multiple pairs of  vbucket UUID and sequence number. First entry marks the beginning of time and each new entry marks a failover. Master and replica vbuckets in the system maintain the same failover log. When a failure happen – lets say the master vbucket fail for example – an replica vbucket gets updated to an master vbucket. The new master vbucket failover log entry records the vbucket UUID and last sequence number of the new master vbucket and replicates that to replica vbuckets to mark the occasion.

@@ -28,15 +28,15 @@ Content-Type: application/json
 Accept: application/json
 
 {
-    "name": "couchbase-kafka-connector",
+    "name": "elasticsearch-schema-sink",
     "config": {
-        "connector.class": "org.apache.kafka.connect.couchbase.CouchbaseSourceConnector",
-        "topic": "couchbase-kafka-connector",
-        "schema.name": "couchbaseschema",
-        "couchbase.nodes": "localhost",
-        "couchbase.bucket": "PMCONCURRENCY",
-        "dcp.maximum.drainrate": "1000",
-        "couchbase.dcpConnectionBufferSize": "0",
+        "connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
+        "topics": "topic",
+        "elasticsearch.cluster.name":"test-cluster",
+        "elasticsearch.index.hosts":"localhost:9300",
+        "elasticsearch.index.prefix":"prefix",
+        "elasticsearch.document.name":"document",
+        "elasticsearch.bulk.size":"100"
         "tasks.max": "1"
     }
 }
@@ -48,19 +48,19 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-    "name": "couchbase-kafka-connector",
+    "name": "elasticsearch-schema-sink",
     "config": {
-        "connector.class": "org.apache.kafka.connect.couchbase.CouchbaseSourceConnector",
-        "topic": "couchbase-kafka-connector",
-        "schema.name": "couchbaseschema",
-        "couchbase.nodes": "localhost",
-        "couchbase.bucket": "PMCONCURRENCY",
-        "dcp.maximum.drainrate": "1000",
-        "couchbase.dcpConnectionBufferSize": "0",
+        "connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
+        "topics": "topic",
+        "elasticsearch.cluster.name":"test-cluster",
+        "elasticsearch.index.hosts":"localhost:9300",
+        "elasticsearch.index.prefix":"prefix",
+        "elasticsearch.document.name":"document",
+        "elasticsearch.bulk.size":"100"
         "tasks.max": "1"
     },
     "tasks": [
-        { "connector": "couchbase-kafka-connector", "task": 1 }
+        { "connector": "elasticsearch-schema-sink", "task": 1 }
     ]
 }
 ```
