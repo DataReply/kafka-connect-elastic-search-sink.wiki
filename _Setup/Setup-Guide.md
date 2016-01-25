@@ -67,32 +67,34 @@ Content-Type: application/json
 
 **Configuration properties:**
 * **connector.class**: the Java class to use for the connector
-* **topic**: the prefix to use for the topic where to publish the documents read from couchbase
-* **couchbase.nodes**: comma separated list of addresses of the couchbase nodes from which read the documents
-* **couchbase.bucket**: couchbase bucket from which load documents
-* **dcp.maximum.drainrate**: maximum number of documents to read from couchbase every second
-* **couchbase.dcpConnectionBufferSize**: size of the dcp connection buffer, default 20971520 (20MB)
+* **topic**: comma separated list of topics from which the connector has to consume messages
+* **elasticsearch.cluster.name**: name of the Elasticsearch cluster on which the connector has to write documents
+* **elasticsearch.index.hosts**: comma separated list of Elasticsearch hosts
+* **elasticsearch.index.prefix**: prefix to prepend to the topic name in order to create the name of the index on which write messages
+* **elasticsearch.document.name**: name to use for the documents
+* **elasticsearch.bulk.size**: maximum number of documents to write at a time to Elasticsearch
+* **tasks.max**: maximum number of task that the connector has to create
 
-When running, the connector will create a task and publish all the mutation messages in a Kafka Topic with the same name of the bucket, prefixed by the value of the topic property submitted at connector creation time.
+When running, the connector will create the configured tasks and will write all the messages in the configured topics into different Elasticsearch indexes.
 
 ### Edit a Connector
 To create a new connector using the given configuration, or update the configuration for an existing connector you need to make a PUT request on the host where the agent is running.
 
 **Example request:**
 ```HTTP
-POST /connectors/couchbase-kafka-connector/config HTTP/1.1
+POST /connectors/elasticsearch-schema-sink/config HTTP/1.1
 Host: [host where the connector is running]
 Content-Type: application/json
 Accept: application/json
 
 {
-    "connector.class": "org.apache.kafka.connect.couchbase.CouchbaseSourceConnector",
-    "topic": "couchbase-kafka-connector",
-    "schema.name": "couchbaseschema",
-    "couchbase.nodes": "localhost",
-    "couchbase.buckets": "PMCONCURRENCY",
-    "dcp.maximum.drainrate": "1000",
-    "couchbase.dcpConnectionBufferSize": "0",
+    connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
+    "topics": "topic-test2",
+    "elasticsearch.cluster.name":"test-cluster",
+    "elasticsearch.index.hosts":"localhost:9300",
+    "elasticsearch.index.prefix":"prefix",
+    "elasticsearch.document.name":"document",
+    "elasticsearch.bulk.size":"100"
     "tasks.max": "1"
 }
 ```
@@ -103,19 +105,19 @@ HTTP/1.1 201 Created
 Content-Type:application/json
 
 {
-    "name": "couchbase-kafka-connector",
+    "name": "elasticsearch-schema-sink",
     "config": {
-        "connector.class": "org.apache.kafka.connect.couchbase.CouchbaseSourceConnector",
-        "topic": "couchbase-kafka-connector",
-        "schema.name": "couchbaseschema",
-        "couchbase.nodes": "localhost",
-        "couchbase.buckets": "PMCONCURRENCY",
-        "dcp.maximum.drainrate": "1000",
-        "couchbase.dcpConnectionBufferSize": "0",
-        "tasks.max": "1"
+    connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
+    "topics": "topic-test2",
+    "elasticsearch.cluster.name":"test-cluster",
+    "elasticsearch.index.hosts":"localhost:9300",
+    "elasticsearch.index.prefix":"prefix",
+    "elasticsearch.document.name":"document",
+    "elasticsearch.bulk.size":"100"
+    "tasks.max": "1"
     },
     "tasks": [
-        { "connector": "couchbase-kafka-connector", "task": 1 }
+        { "connector": "elasticsearch-schema-sink", "task": 1 }
     ]
 }
 ```
@@ -123,7 +125,7 @@ Content-Type:application/json
 ### Delete a Connector
 **Example request:**
 ```HTTP
-DELETE /connectors/couchbase-kafka-connector HTTP/1.1
+DELETE /connectors/elasticsearch-schema-sink HTTP/1.1
 Host: [host where the connector is running]
 ```
 
