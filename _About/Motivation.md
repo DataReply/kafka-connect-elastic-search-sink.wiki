@@ -8,4 +8,4 @@ Using the Kafka Connect API, it is possible to stream data between Apache Kafka 
 * Distributed and scalable by default
 * Streaming/batch integration
 
-All the features of Kafka Connect, such as offset management and fault tolerance, work with the couchbase-kafka-connector. You can restart and kill the processes and they will pick up where they left off, copying only new data.
+All the features of Kafka Connect, such as offset management and fault tolerance, work with the  kafka-connect-elastic-search-sink. You can restart and kill the processes and they will pick up where they left off, copying only new data.
