@@ -82,13 +82,14 @@ To create a new connector using the given configuration, or update the configura
 
 **Example request:**
 ```HTTP
-POST /connectors/elasticsearch-schema-sink/config HTTP/1.1
+PUT /connectors/elasticsearch-schema-sink/config HTTP/1.1
 Host: [host where the connector is running]
 Content-Type: application/json
 Accept: application/json
 
 {
-    connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
+    "name": "elasticsearch-schema-sink",
+    "connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
     "topics": "topic-test2",
     "elasticsearch.cluster.name":"test-cluster",
     "elasticsearch.index.hosts":"localhost:9300",
@@ -107,7 +108,7 @@ Content-Type:application/json
 {
     "name": "elasticsearch-schema-sink",
     "config": {
-    connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
+    "connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
     "topics": "topic-test2",
     "elasticsearch.cluster.name":"test-cluster",
     "elasticsearch.index.hosts":"localhost:9300",
