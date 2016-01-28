@@ -108,14 +108,14 @@ Content-Type:application/json
 {
     "name": "elasticsearch-schema-sink",
     "config": {
-    "connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
-    "topics": "topic-test2",
-    "elasticsearch.cluster.name":"test-cluster",
-    "elasticsearch.index.hosts":"localhost:9300",
-    "elasticsearch.index.prefix":"prefix",
-    "elasticsearch.document.name":"document",
-    "elasticsearch.bulk.size":"100",
-    "tasks.max": "1"
+        "connector.class": "org.apache.kafka.connect.elasticsearchschema.ElasticsearchSinkConnector",
+        "topics": "topic-test2",
+        "elasticsearch.cluster.name":"test-cluster",
+        "elasticsearch.index.hosts":"localhost:9300",
+        "elasticsearch.index.prefix":"prefix",
+        "elasticsearch.document.name":"document",
+        "elasticsearch.bulk.size":"100",
+        "tasks.max": "1"
     },
     "tasks": [
         { "connector": "elasticsearch-schema-sink", "task": 1 }
