@@ -36,7 +36,7 @@ Accept: application/json
         "elasticsearch.index.hosts":"localhost:9300",
         "elasticsearch.index.prefix":"prefix",
         "elasticsearch.document.name":"document",
-        "elasticsearch.bulk.size":"100"
+        "elasticsearch.bulk.size":"100",
         "tasks.max": "1"
     }
 }
@@ -56,7 +56,7 @@ Content-Type: application/json
         "elasticsearch.index.hosts":"localhost:9300",
         "elasticsearch.index.prefix":"prefix",
         "elasticsearch.document.name":"document",
-        "elasticsearch.bulk.size":"100"
+        "elasticsearch.bulk.size":"100",
         "tasks.max": "1"
     },
     "tasks": [
@@ -94,7 +94,7 @@ Accept: application/json
     "elasticsearch.index.hosts":"localhost:9300",
     "elasticsearch.index.prefix":"prefix",
     "elasticsearch.document.name":"document",
-    "elasticsearch.bulk.size":"100"
+    "elasticsearch.bulk.size":"100",
     "tasks.max": "1"
 }
 ```
@@ -113,7 +113,7 @@ Content-Type:application/json
     "elasticsearch.index.hosts":"localhost:9300",
     "elasticsearch.index.prefix":"prefix",
     "elasticsearch.document.name":"document",
-    "elasticsearch.bulk.size":"100"
+    "elasticsearch.bulk.size":"100",
     "tasks.max": "1"
     },
     "tasks": [
