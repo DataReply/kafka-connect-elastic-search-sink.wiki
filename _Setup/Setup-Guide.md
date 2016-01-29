@@ -1,12 +1,12 @@
 ## Building
 This section outlines the build process of the connector.
 
-# Requirements
+### Requirements
 The connector is a Java program and it's build with Maven using the standard lifecycle phases.
 
 * Maven3
 
-# Build
+### Build
 To build the project, change directory to the root directory of the connector and:
 * mvn clean
 * mvn package
