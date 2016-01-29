@@ -4,7 +4,7 @@ This section outlines the build process of the connector.
 ### Requirements
 * Maven3
 
-The connector is a Java program and it's build with Maven using the standard lifecycle phases.
+The connector is a Java program and it's built with Maven using the standard lifecycle phases.
 
 
 ### Build
