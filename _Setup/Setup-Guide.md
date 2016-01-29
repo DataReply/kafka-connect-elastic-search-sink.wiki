@@ -14,6 +14,9 @@ To build the project, change directory to the root directory of the connector an
 After the build, in the folder ```target``` you will find the generated jar:
 * connect-elasticsearch-schema-sink-1.0.jar
 * connect-elasticsearch-schema-sink-1.0-with-dependencies.jar
+
+The generated jar should be added to the java classpath in order to be used as a connector.
+
 ## Running the connector in Distributed Mode
 Distributed mode provides scalability and automatic fault tolerance for Kafka Connect. In distributed mode, you start many worker process using the same `group.id` and they automatically coordinate to schedule execution of connectors and tasks across all available workers. If you add a worker, shut down a worker, or a worker fails unexpectedly, the rest of the workers detect this and automatically coordinate to redistribute connectors and tasks across the updated set of available workers.
 
