@@ -16,7 +16,7 @@ We only needed to make a configuration in order to start the Elasticsearch conne
         "elasticsearch.index.hosts":"localhost:9300",
         "elasticsearch.index.prefix":"log",
         "elasticsearch.document.name":"log",
-        "elasticsearch.bulk.size":"100"
+        "elasticsearch.bulk.size":"100",
         "tasks.max": "1"
     }
 }
